@@ -39,7 +39,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <site.deploy.url>scpexe://www.polago.org/var/www/html/${project.artifactId}/</site.deploy.url>
     <mavenFilteringVersion>3.5.1</mavenFilteringVersion>
-    <mavenVersion>3.8.1</mavenVersion>
+    <mavenVersion>3.9.2</mavenVersion>
     <jdkVersion>1.8</jdkVersion>
     <surefireVersion>3.6.1</surefireVersion>
     <docGroupId>${project.groupId}</docGroupId>
