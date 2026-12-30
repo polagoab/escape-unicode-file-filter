@@ -1,5 +1,5 @@
 /*
- * Copyright 2014-2022 Polago AB.
+ * Copyright 2014-2026 Polago AB.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 
 import javax.inject.Inject;
 
+import org.apache.maven.shared.filtering.ChangeDetection;
 import org.apache.maven.shared.filtering.DefaultMavenFileFilter;
 import org.apache.maven.shared.filtering.FilterWrapper;
 import org.apache.maven.shared.filtering.MavenFileFilter;
@@ -64,7 +65,7 @@ public class EscapeUnicodeMavenFileFilter extends DefaultMavenFileFilter {
 
 	@Override
 	public void copyFile(File from, File to, boolean filtering, List<FilterWrapper> filterWrappers, String encoding,
-			boolean overwrite) throws MavenFilteringException {
+			ChangeDetection changeDetection) throws MavenFilteringException {
 
 		getLogger().debug("Using Escape Pattern: " + escapePattern.pattern());
 
@@ -76,7 +77,7 @@ public class EscapeUnicodeMavenFileFilter extends DefaultMavenFileFilter {
 			w.addAll(filterWrappers);
 			w.add(new EscapeUnicodeFilterWrapper());
 		}
-		super.copyFile(from, to, filtering, w, encoding, overwrite);
+		super.copyFile(from, to, filtering, w, encoding, changeDetection);
 	}
 
 	/**
